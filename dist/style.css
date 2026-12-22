@@ -72,3 +72,5 @@ body.started .hero-side p,body.started .hero-side .quiet{display:none}
 @media(max-width:760px){.resource-fold{padding:12px 16px}.resource-grid{gap:10px}}
 @media print{.resource-fold>summary{display:none}.resource-fold>h2{display:block}.resource-fold>*{display:revert}}
 @media print{.resource-fold:not([open])>:not(summary){display:block}}
+
+@media print{details::details-content{content-visibility:visible!important;display:block!important}details.resource-fold>summary{display:none!important}}

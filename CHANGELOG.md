@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+Phase 2 (owner approved all Phase 2 recommendations):
+
+- Added verification details to the Agency directory. Each contact, appeal addressee, claims route and certified-copy note shows a source link and either "Verified on 22 Dec 2026" or "Not verified — confirm before sending". Bond-record status stays not verified for every agency.
+- Described each agency's coverage from its published reports (Treasurer Bond and general liability, self-insured retention with excess coverage, MMRMA pool, state self-insurance) and kept the statement that no individual officer bond has been established.
+- Added FOIA appeal addressees for Detroit (Corporation Counsel or Deputy Corporation Counsel), Wayne County (FOIA Appellate Officer) and MSP (Records Resource Section, forwarded to the Director), and showed appeal, claims and certified-copy details in each directory card.
+- Added certified-copy notes: Dearborn and Wayne County provide certified copies on written request at no additional cost; Detroit, Dearborn Heights and MSP rely on the written-request right in MCL 15.233(6). The notes appear in the records step and the directory.
+- Added claims routes for Wayne County (Risk Management - Claims Division) and the State (State Administrative Board under $1,000; Court of Claims clerk for $1,000 or more), labelled as general/liability claims routes, not bond-claim recipients. The Dearborn Heights claims recipient is marked not verified.
+- Changed the Detroit Office of the Chief Investigator address to the official wording, 900 Merrill, Detroit, MI 48203. Labelled the Dearborn Heights 313-277-7471 number as the Records Bureau Supervisor line.
+- Removed the "NEEDS ATTORNEY REVIEW" marker from the notice-periods section after the owner's legal review.
+- Noted that MSP's online Records Request Portal requires a MILogin account.
+- Shortened the mobile layout: compact header and progress card, collapsible save tools and guidance on phones, and collapsible Agency directory and Legal resources cards on phones. Desktop layout is unchanged.
+- Fixed printing so collapsed cards and sections print their full content.
+- Replaced the broken 42 USC 1983 link (uscode.house.gov returned 404) with the official GovInfo link.
+- Added VERIFICATION.md (re-check checklist, sources, dates and open conflicts), tools/check-links.cjs (no dependencies) and regression tests in tests/phase2.test.cjs.
+
 Second audit pass (owner approved implementing all suggestions):
 
 - Added optional autosave on this device. It is off unless the user turns it on, stores entries and the current step only in localStorage (`mpap-autosave-v1`), warns that saved data is not encrypted, and has a "Delete my saved data" button. After a reload, entries return but document reviews do not. Restored data is sanitized like an imported draft. The privacy dialog, PRIVACY.md, README and SECURITY.md describe it.
