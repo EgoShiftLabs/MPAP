@@ -1,0 +1,56 @@
+# MPAP — Michigan Police Accountability Portal
+
+An independent Michigan public-service toolkit to help people document alleged police misconduct, request official records, identify available bond or liability coverage, and prepare drafts for review and submission.
+
+## What the portal does
+
+- A guided five-step case builder: incident and agency, records, evidence and losses, bond and coverage, then documents.
+- Agency-specific routing for Detroit Police, Wayne County Sheriff's Office, Michigan State Police, and a general path for other Michigan agencies.
+- Drafts for bond/coverage FOIA, incident FOIA, preservation, misconduct complaints, coverage inquiries, official bond claim notices, and case summaries.
+- A bond-claim draft requires the user to identify actual bond coverage, enter the relevant bond terms and alleged breach, and confirm claimant eligibility. The portal does not independently verify coverage or legal standing.
+- Download and restore a case draft without accounts or a central case database.
+
+The portal does not submit filings, make legal determinations, calculate limitation periods, or promise recovery. Not every officer has a personal surety bond. Please review the legal references in [LEGAL.md](LEGAL.md), and consult qualified Michigan counsel when needed.
+
+## Run locally
+
+No build system, framework, or third-party package is required.
+
+```sh
+python3 -m http.server 8080 --directory dist
+```
+
+Open http://localhost:8080. The portal works through a standard static web host.
+
+## Test
+
+Node.js 20+:
+
+```sh
+npm test
+```
+
+## Deployment
+
+Publish **dist/** on a static host; see [DEPLOYMENT.md](DEPLOYMENT.md). The public repository and the existing private ChatGPT Site are separate. No proprietary hosting metadata or credentials are included.
+
+## Privacy and security
+
+The application keeps case details in browser page memory and generates draft downloads on the visitor's device. Nothing is automatically transmitted to agencies. Reloading or closing the page loses unsaved data. Draft exports are unencrypted and should be handled securely. Evidence files are not uploaded.
+
+See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
+
+## Release
+
+Initial version: **1.0.0**. See [CHANGELOG.md](CHANGELOG.md).
+
+## Roadmap
+
+- Obtain independent Michigan civil rights attorney review of legal templates and language before a broad public launch.
+- Expand verified agency coverage statewide, prioritizing counties and municipalities with accessible public-records contacts.
+- Add reviewed instructions for fee disputes and FOIA appeals, agency-specific claim processes, and evidence retention questions.
+- Improve accessibility, mobile testing and export formats.
+- Establish an update and verification schedule for statutory and agency links.
+- Evaluate optional secure case storage only after a privacy, security, and legal review.
+
+MPAP is an independent resource and is not a government office or law firm.
