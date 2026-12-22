@@ -6,7 +6,8 @@ An independent Michigan public-service toolkit to help people document alleged p
 
 - A guided five-step case builder: incident and agency, records, evidence and losses, bond and coverage, then documents.
 - Agency-specific routing for Detroit Police, Dearborn Police, Dearborn Heights Police, Wayne County Sheriff's Office, Michigan State Police, and a general path for other Michigan agencies.
-- Drafts for bond/coverage FOIA, incident FOIA, preservation, misconduct complaints, coverage inquiries, official bond claim notices, and case summaries.
+- Drafts for certified bond/coverage FOIA, incident FOIA, certified-copy follow-up, FOIA denial appeal, preservation, misconduct complaints, coverage inquiries, official bond claim notices, and case summaries.
+- Certified copies are requested by default under MCL 15.233(6). Track certification status, custodian, date and missing documents separately from coverage; request a certificate of nonexistence where applicable. No comprehensive public officer-bond lookup has been verified for the covered agencies.
 - A bond-claim draft requires the user to identify actual bond coverage, enter the relevant bond terms and alleged breach, and confirm claimant eligibility. The portal does not independently verify coverage or legal standing.
 - Download and restore a case draft without accounts or a central case database.
 
@@ -48,7 +49,7 @@ Initial version: **1.0.0**. See [CHANGELOG.md](CHANGELOG.md).
 
 - Obtain independent Michigan civil rights attorney review of legal templates and language before a broad public launch.
 - Expand verified agency coverage statewide, prioritizing counties and municipalities with accessible public-records contacts.
-- Add reviewed instructions for fee disputes and FOIA appeals, agency-specific claim processes, and evidence retention questions.
+- Add independently reviewed instructions for fee disputes and expand FOIA appeal guidance, agency-specific claim processes, and evidence retention questions.
 - Improve accessibility, mobile testing and export formats.
 - Establish an update and verification schedule for statutory and agency links.
 - Evaluate optional secure case storage only after a privacy, security, and legal review.

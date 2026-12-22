@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Require certified copies by default in coverage FOIA drafts; add certification tracking, complete executed bond records, certified-copy follow-up, nonexistence certificate requests, and denial appeal drafts.
+- Add official certification, evidence and custodian resources and issuer verification guidance.
+
 - Added verified Dearborn and Dearborn Heights police/municipal records contacts, complaint procedures, and claims routing.
 - Added Dearborn's municipal claims form link and marked Dearborn Heights financial claim routing as requiring confirmation.
 - Added jurisdiction-specific complaint and coverage inquiry drafts and tests.

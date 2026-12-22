@@ -75,3 +75,41 @@ test('Dearborn Heights routes records and identifies unverified claim intake', (
   assert.match(run("agency().note"), /No individual officer bond or dedicated municipal financial-claim form has been verified/);
   assert.equal(run('claimReady()'), false);
 });
+test('every agency requests certified copies and correct denial documentation', () => {
+  const run = portal();
+  for (const key of ['detroit','dearborn','heights','wayne','msp','local','county','unknown']) {
+    run('state.agency='+JSON.stringify(key));
+    const request = run("makeDoc('coverage')");
+    assert.match(request, /certified copies under MCL 15\.233\(6\)/);
+    assert.match(request, /mail certified paper copies/);
+    assert.match(request, /MCL 15\.235\(5\)\(b\)/);
+    assert.match(request, /Complete executed bond/);
+  }
+});
+test('certified copy follow-up and denial appeal use the prior request details', () => {
+  const run = portal();
+  run("Object.assign(state,{agency:'heights',requestDate:'2026-12-01',response:'Demo reference 123',appealReason:'Separability of nonexempt terms'})");
+  const followup=run("makeDoc('certify')");
+  assert.match(followup,/FOIA@dearbornheightsmi.gov/);
+  assert.match(followup,/2026-12-01/);
+  assert.match(followup,/Demo reference 123/);
+  assert.match(followup,/previously furnished without certification/);
+  const appeal=run("makeDoc('appeal')");
+  assert.match(appeal,/FOIA APPEAL — MCL 15\.240/);
+  assert.match(appeal,/Separability of nonexempt terms/);
+});
+test('certification tracking is separate from eligibility and preserved in summary', () => {
+  const run = portal();
+  run("Object.assign(state,{certStatus:'ordinary',certCustodian:'Demo Clerk',certNotes:'Missing rider',certDate:'2026-12-01'})");
+  assert.match(run("makeDoc('summary')"),/Ordinary copies only received/);
+  assert.match(run("makeDoc('summary')"),/Demo Clerk/);
+  assert.match(run("makeDoc('summary')"),/Missing rider/);
+  assert.match(run("step=3; stepBody()"),/Do not notarize your own photocopy/);
+  assert.equal(run('claimReady()'),false);
+  run("Object.assign(state,{certStatus:'certified',status:'individual',eligibility:'yes',surety:'Demo Surety',bond:'DEMO',date:'2026-12-01',condition:'Demo term',breach:'Demo breach',narrative:'Demo incident'})");
+  assert.equal(run('claimReady()'),true);
+  assert.match(run("makeDoc('claim')"),/Certified copies received/);
+  run("state.certStatus='requested'");
+  assert.equal(run('claimReady()'),true);
+  assert.match(run("makeDoc('claim')"),/do not delay timely notice solely to obtain certification/);
+});
