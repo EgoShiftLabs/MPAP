@@ -30,7 +30,7 @@ test('Wayne County FOIA routes coverage separately from incident records', () =>
   assert.match(run("makeDoc('coverage')"), /Wayne County FOIA Coordinator/);
   assert.match(run("makeDoc('incident')"), /Wayne County Sheriff’s Office FOIA Coordinator/);
   assert.match(run("makeDoc('coverage')"), /Test Requester/);
-  assert.match(run("makeDoc('coverage')"), /2026-12-01/);
+  assert.match(run("makeDoc('coverage')"), /Incident date: December 1, 2026/);
 });
 test('claim draft requires identified bond and requester-confirmed eligibility', () => {
   const run = portal();
@@ -93,7 +93,7 @@ test('certified copy follow-up and denial appeal use the prior request details',
   run("Object.assign(state,{agency:'heights',requestDate:'2026-12-01',response:'Demo reference 123',appealReason:'Separability of nonexempt terms'})");
   const followup=run("makeDoc('certify')");
   assert.match(followup,/FOIA@dearbornheightsmi.gov/);
-  assert.match(followup,/2026-12-01/);
+  assert.match(followup,/Prior request date: December 1, 2026/);
   assert.match(followup,/Demo reference 123/);
   assert.match(followup,/previously furnished without certification/);
   const appeal=run("makeDoc('appeal')");
