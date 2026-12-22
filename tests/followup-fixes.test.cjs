@@ -67,8 +67,12 @@ test('appeal guidance is agency specific where verified and neutral otherwise', 
   run("state.agency='heights'");
   assert.match(run('appealGuidance()'), /Office of the Mayor/);
   run("state.agency='msp'");
-  assert.match(run('appealGuidance()'), /head of the department/);
-  for (const a of ['detroit','wayne','local','county']) {
+  assert.match(run('appealGuidance()'), /MSPRecords@michigan\.gov or to the Records Resource Section, P\.O\. Box 30634, Lansing, MI 48909, and is forwarded to the Director/);
+  run("state.agency='detroit'");
+  assert.match(run('appealGuidance()'), /Corporation Counsel or Deputy Corporation Counsel, City of Detroit Law Department, 2 Woodward Avenue, Suite 500, Detroit, MI 48226/);
+  run("state.agency='wayne'");
+  assert.match(run('appealGuidance()'), /Wayne County FOIA Appellate Officer, Guardian Building, 500 Griswold – 31st Floor, Detroit, MI 48226/);
+  for (const a of ['local','county']) {
     run('state.agency=' + JSON.stringify(a));
     assert.match(run('appealGuidance()'), /head of the public body/);
   }
@@ -91,12 +95,13 @@ test('fee and receipt timing guidance appears in the records step', () => {
   assert.match(html, /1 business day after it is sent/);
 });
 
-test('legal resources include notice periods with citations and an attorney-review marker', () => {
+test('legal resources include notice periods with citations and a notice-periods tag', () => {
   const run = portal();
   const html = run('noticePeriods()');
-  for (const k of ['MCL 600.6431', 'MCL 691.1404', 'MCL 691.1406', 'mcl-600-6431', 'mcl-691-1404', 'mcl-691-1406', 'NEEDS ATTORNEY REVIEW', 'does not calculate deadlines', 'charters', 'Detroit'])
+  for (const k of ['MCL 600.6431', 'MCL 691.1404', 'MCL 691.1406', 'mcl-600-6431', 'mcl-691-1404', 'mcl-691-1406', 'NOTICE PERIODS', 'does not calculate deadlines', 'charters', 'Detroit'])
     assert.ok(html.includes(k), k);
   assert.doesNotMatch(html, /your deadline is/i);
+  assert.doesNotMatch(html, /ATTORNEY REVIEW|has not been reviewed by an attorney/);
 });
 
 test('editing a field only clears reviews of documents that use it', () => {

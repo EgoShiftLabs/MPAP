@@ -44,7 +44,7 @@ test('Detroit FOIA defaults are accepted and include the published FOIA email ad
   assert.match(run("makeDoc('coverage')"), /FOIA@detroitmi\.gov/);
   assert.match(run("makeDoc('incident')"), /DPDFOIA@detroitmi\.gov/);
   assert.match(run("makeDoc('incident')"), /2 Woodward Ave, Suite 500/);
-  assert.match(run("makeDoc('complaint')"), /Office of the Chief Investigator, 900 Merrill Plaisance, Detroit, MI 48203/);
+  assert.match(run("makeDoc('complaint')"), /Office of the Chief Investigator, 900 Merrill, Detroit, MI 48203/);
 });
 
 test('typed Detroit-style single-digit street address is accepted, empty recipient is not', () => {
@@ -123,4 +123,11 @@ test('page declares a content security policy and an icon', () => {
   const html = fs.readFileSync(path.join(__dirname, '../dist/index.html'), 'utf8');
   assert.match(html, /Content-Security-Policy/);
   assert.match(html, /rel="icon"/);
+});
+
+test('Detroit complaint address matches the official Office of the Chief Investigator wording', () => {
+  const run = portal();
+  run(base + "; state.agency='detroit'");
+  assert.doesNotMatch(run("makeDoc('complaint')"), /Merrill Plaisance/);
+  assert.match(run("agencies.detroit.complaintAddress"), /900 Merrill, Detroit, MI 48203/);
 });
