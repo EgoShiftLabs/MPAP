@@ -34,7 +34,7 @@ test('Wayne County FOIA routes coverage separately from incident records', () =>
 });
 test('claim draft requires identified bond and requester-confirmed eligibility', () => {
   const run = portal();
-  run("Object.assign(state,{agency:'wayne',status:'individual',eligibility:'yes',surety:'Fictional Surety',bond:'DEMO-ONLY',condition:'Fictional condition',breach:'Fictional breach',date:'2026-12-01',narrative:'Fictional incident',location:'Demo location',dates:'2026 calendar year',losses:'Demo loss',evidenceNotes:'Records pending'})");
+  run("Object.assign(state,{agency:'wayne',status:'individual',eligibility:'yes',surety:'Fictional Surety',bond:'DEMO-ONLY',condition:'Fictional condition',breach:'Fictional breach',bondSource:'Certified copy from demo clerk',date:'2026-12-01',narrative:'Fictional incident',location:'Demo location',dates:'2026 calendar year',losses:'Demo loss',evidenceNotes:'Records pending'})");
   assert.equal(run('claimReady()'),true);
   assert.match(run("makeDoc('claim')"), /official bond DEMO-ONLY/);
   assert.match(run("makeDoc('claim')"), /Fictional condition/);
@@ -54,8 +54,15 @@ test('user text is escaped before display', () => {
   run("state.narrative='<img src=x onerror=alert(1)>'");
   assert.doesNotMatch(run("step=0;stepBody()"), /<img src=x/);
 });
-test('application does not fetch case data or persist it automatically', () => {
-  assert.doesNotMatch(source, /\bfetch\s*\(|\bXMLHttpRequest\b|\blocalStorage\b|\bsessionStorage\b/);
+test('application does not fetch case data or use session storage', () => {
+  assert.doesNotMatch(source, /\bfetch\s*\(|\bXMLHttpRequest\b|\bsessionStorage\b/);
+});
+
+test('local storage is used only by the opt-in autosave feature', () => {
+  const uses = source.match(/localStorage\.\w+/g) || [];
+  assert.ok(uses.length > 0);
+  for (const u of uses) assert.match(u, /localStorage\.(getItem|setItem|removeItem)/);
+  assert.match(source, /let autosaveOn=false/);
 });
 test('Dearborn uses separate municipal and police FOIA contacts', () => {
   const run = portal();
@@ -85,7 +92,7 @@ test('every agency requests certified copies and correct denial documentation', 
     assert.match(request, /certified copies under MCL 15\.233\(6\)/);
     assert.match(request, /mail certified paper copies/);
     assert.match(request, /MCL 15\.235\(5\)\(b\)/);
-    assert.match(request, /Complete executed bond/);
+    assert.match(request, /complete executed bond/);
   }
 });
 test('certified copy follow-up and denial appeal use the prior request details', () => {
@@ -108,7 +115,7 @@ test('certification tracking is separate from eligibility and preserved in summa
   assert.match(run("makeDoc('summary')"),/Missing rider/);
   assert.match(run("step=3; stepBody()"),/Do not notarize your own photocopy/);
   assert.equal(run('claimReady()'),false);
-  run("Object.assign(state,{agency:'wayne',certStatus:'certified',status:'individual',eligibility:'yes',surety:'Demo Surety',bond:'DEMO',date:'2026-12-01',condition:'Demo term',breach:'Demo breach',narrative:'Demo incident',location:'Demo location',dates:'2026 calendar year',losses:'Demo loss',evidenceNotes:'Evidence pending'})");
+  run("Object.assign(state,{agency:'wayne',certStatus:'certified',status:'individual',eligibility:'yes',surety:'Demo Surety',bond:'DEMO',date:'2026-12-01',condition:'Demo term',breach:'Demo breach',bondSource:'Certified copy from demo clerk',narrative:'Demo incident',location:'Demo location',dates:'2026 calendar year',losses:'Demo loss',evidenceNotes:'Evidence pending'})");
   assert.equal(run('claimReady()'),true);
   assert.match(run("makeDoc('claim')"),/Certified copies received/);
   run("state.certStatus='requested'");
@@ -146,7 +153,7 @@ test('reviewed packet includes only individually reviewed, complete drafts', () 
 });
 test('recipient must be identified and changes invalidate review for affected document', () => {
   const run=portal();run(completeRequest);
-  run("reviewedDocs.add('coverage'); state.coverageTo=' '; invalidateReviews('coverage')");
+  run("reviewedDocs.add('coverage'); state.coverageTo='not a recipient'; invalidateReviews('coverage')");
   assert.match(run("documentGaps('coverage').map(g=>g.key).join(',')"),/docRecipient/);
   run("state.coverageTo='Verified Office, official@example.com'");
   assert.match(run("makeDoc('coverage')"), /To: Verified Office, official@example.com/);
@@ -169,7 +176,7 @@ test('appeal requires prior request, denial details, grounds and actual recipien
 });
 test('bond claim requires additional loss/evidence/coverage details but not certified copies', () => {
   const run=portal();run(completeRequest);
-  run("Object.assign(state,{status:'blanket',eligibility:'yes',surety:'Demo Surety',bond:'DEMO',condition:'Demo term',breach:'Demo breach',narrative:'Demo facts',claimTo:'Demo Surety, claims@example.com'})");
+  run("Object.assign(state,{status:'blanket',eligibility:'yes',surety:'Demo Surety',bond:'DEMO',condition:'Demo term',breach:'Demo breach',bondSource:'Certified copy from demo clerk',narrative:'Demo facts',claimTo:'Demo Surety, claims@example.com'})");
   const keys=run("documentGaps('claim').map(g=>g.key).join(' ')");
   for(const k of ['dates','losses','evidenceNotes'])assert.match(keys,new RegExp(k));
   run("Object.assign(state,{dates:'2026 calendar year',losses:'Demo loss',evidenceNotes:'Evidence pending',certStatus:'requested'})");
