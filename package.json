@@ -1,0 +1,8 @@
+{
+  "name": "mpap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Michigan Police Accountability Portal",
+  "scripts": { "test": "node --check dist/app.js && node --test tests/*.test.cjs" },
+  "engines": { "node": ">=20" }
+}

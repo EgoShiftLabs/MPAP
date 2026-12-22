@@ -1,0 +1,15 @@
+# Changelog
+
+## v1.0.0 — 2026-12-22
+
+Initial portal:
+
+- Five-step Michigan incident, records, evidence, bond and documents workflow.
+- Agency-specific records routing and legal reference directory.
+- Seven document types with a conditional official bond claim draft.
+- Browser-local drafting, text downloads, JSON export/import, and print support.
+- Responsive static interface.
+- Project privacy, security, deployment and legal-reference documentation.
+- Dependency-free source checks and draft-generation regression tests.
+
+Known limitations: statewide agency contacts are not exhaustive, claim eligibility is not independently verified, templates require legal review, and the portal does not file claims, upload evidence or calculate legal deadlines.
