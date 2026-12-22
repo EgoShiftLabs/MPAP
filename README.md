@@ -5,7 +5,7 @@ An independent Michigan public-service toolkit to help people document alleged p
 ## What the portal does
 
 - A guided five-step case builder: incident and agency, records, evidence and losses, bond and coverage, then documents.
-- Agency-specific routing for Detroit Police, Wayne County Sheriff's Office, Michigan State Police, and a general path for other Michigan agencies.
+- Agency-specific routing for Detroit Police, Dearborn Police, Dearborn Heights Police, Wayne County Sheriff's Office, Michigan State Police, and a general path for other Michigan agencies.
 - Drafts for bond/coverage FOIA, incident FOIA, preservation, misconduct complaints, coverage inquiries, official bond claim notices, and case summaries.
 - A bond-claim draft requires the user to identify actual bond coverage, enter the relevant bond terms and alleged breach, and confirm claimant eligibility. The portal does not independently verify coverage or legal standing.
 - Download and restore a case draft without accounts or a central case database.

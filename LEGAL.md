@@ -37,6 +37,21 @@ Filing an administrative complaint, FOIA request, coverage inquiry or city claim
 
 Individual officer bond coverage has not been established for Detroit; obtain current coverage documents.
 
+### Dearborn
+
+- [City general FOIA](https://www.dearborn.gov/index.php/government/government-transparency/freedom-information-act-foia): Department of Law, 16901 Michigan Avenue, Suite 14, Dearborn, MI 48126; FOIA@dearborn.gov; 313-943-2035.
+- [Police incident records](https://dearborn.gov/index.php/government/police-fire/police-reports-records): Police-FOIA@dearborn.gov; 313-943-2230; fax 313-943-3048.
+- [Citizen complaints](https://dearborn.gov/Police): submit the official online or downloadable citizen complaint form, email Police-Complaints@dearborn.gov, or deliver it in person at the police station.
+- [City claims form and instructions](https://dearborn.gov/index.php/resources/file-claim): Department of Law, 16901 Michigan Avenue, Suite 14; 313-943-2035; fax 313-943-2469.
+- [FY2026 Annual Comprehensive Financial Report](https://dearborn.gov/sites/default/files/2026-12/1.%20FY2026%20City%20of%20Dearborn%20ACFR.pdf): describes general liability self-insured retention and excess insurance. This is not proof of a specific police officer bond or of a covered claim.
+
+### Dearborn Heights
+
+- [City / public safety FOIA](https://www.dearbornheightsmi.gov/383/Freedom-of-Information-Act-FOIA) and [official FOIA form](https://www.dearbornheightsmi.gov/DocumentCenter/View/2495/2023-Request-for-Public-Record-Fillable): City FOIA Coordinator, 6045 Fenton, Dearborn Heights, MI 48127; FOIA@dearbornheightsmi.gov; 313-791-3490; fax 313-791-3401.
+- [Police Records Bureau](https://www.dearbornheightsmi.gov/335/Records-Bureau): 25637 Michigan Avenue, Dearborn Heights, MI 48125; records@dearbornheightsmi.gov; 313-277-7471; fax 313-274-8456.
+- [Citizen complaint procedure](https://www.dearbornheightsmi.gov/319/Chiefs-Office): obtain a Citizen Complaint form from the on-duty desk supervisor; return it to the front desk or mail it to the Chief of Police.
+- [City contact directory](https://www.dearbornheightsmi.gov/142/Contact-Dearborn-Heights): call City Hall at 313-791-3400 to confirm the correct claims administrator and filing procedure. A dedicated city financial claims form and current individual police officer bonds have not been verified.
+
 ### Wayne County
 
 - [General FOIA](https://www.waynecountymi.gov/Services/Records/FOIA-Request-Form-General)

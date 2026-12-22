@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added verified Dearborn and Dearborn Heights police/municipal records contacts, complaint procedures, and claims routing.
+- Added Dearborn's municipal claims form link and marked Dearborn Heights financial claim routing as requiring confirmation.
+- Added jurisdiction-specific complaint and coverage inquiry drafts and tests.
+
 ## v1.0.0 — 2026-12-22
 
 Initial portal:

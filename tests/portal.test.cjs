@@ -56,3 +56,22 @@ test('user text is escaped before display', () => {
 test('application does not fetch case data or persist it automatically', () => {
   assert.doesNotMatch(source, /\bfetch\s*\(|\bXMLHttpRequest\b|\blocalStorage\b|\bsessionStorage\b/);
 });
+test('Dearborn uses separate municipal and police FOIA contacts', () => {
+  const run = portal();
+  run("state.agency='dearborn'");
+  assert.match(run("makeDoc('coverage')"), /FOIA@dearborn.gov/);
+  assert.match(run("makeDoc('incident')"), /Police-FOIA@dearborn.gov/);
+  assert.match(run("makeDoc('complaint')"), /Police-Complaints@dearborn.gov/);
+  assert.match(run("makeDoc('inquiry')"), /16901 Michigan Avenue/);
+  assert.match(run("agency().links.map(x=>x[1]).join(' ')"), /resources\/file-claim/);
+});
+test('Dearborn Heights routes records and identifies unverified claim intake', () => {
+  const run = portal();
+  run("state.agency='heights'");
+  assert.match(run("makeDoc('coverage')"), /6045 Fenton/);
+  assert.match(run("makeDoc('incident')"), /records@dearbornheightsmi.gov/);
+  assert.match(run("makeDoc('complaint')"), /on-duty desk supervisor/);
+  assert.match(run("makeDoc('inquiry')"), /confirm the claims administrator before submission/);
+  assert.match(run("agency().note"), /No individual officer bond or dedicated municipal financial-claim form has been verified/);
+  assert.equal(run('claimReady()'), false);
+});
