@@ -21,7 +21,8 @@ function portal() {
 test('new case cannot generate an official bond claim', () => {
   const run = portal();
   assert.equal(run('claimReady()'), false);
-  assert.match(run('step=4; renderDocs()'), /coverage details required/);
+  assert.match(run('step=4; renderDocs()'), /INCOMPLETE PREVIEW — DO NOT SUBMIT/);
+  assert.equal(run("exportable('claim')"),false);
 });
 test('Wayne County FOIA routes coverage separately from incident records', () => {
   const run = portal();
@@ -33,7 +34,7 @@ test('Wayne County FOIA routes coverage separately from incident records', () =>
 });
 test('claim draft requires identified bond and requester-confirmed eligibility', () => {
   const run = portal();
-  run("Object.assign(state,{agency:'wayne',status:'individual',eligibility:'yes',surety:'Fictional Surety',bond:'DEMO-ONLY',condition:'Fictional condition',breach:'Fictional breach',date:'2026-12-01',narrative:'Fictional incident'})");
+  run("Object.assign(state,{agency:'wayne',status:'individual',eligibility:'yes',surety:'Fictional Surety',bond:'DEMO-ONLY',condition:'Fictional condition',breach:'Fictional breach',date:'2026-12-01',narrative:'Fictional incident',location:'Demo location',dates:'2026 calendar year',losses:'Demo loss',evidenceNotes:'Records pending'})");
   assert.equal(run('claimReady()'),true);
   assert.match(run("makeDoc('claim')"), /official bond DEMO-ONLY/);
   assert.match(run("makeDoc('claim')"), /Fictional condition/);
@@ -71,7 +72,8 @@ test('Dearborn Heights routes records and identifies unverified claim intake', (
   assert.match(run("makeDoc('coverage')"), /6045 Fenton/);
   assert.match(run("makeDoc('incident')"), /records@dearbornheightsmi.gov/);
   assert.match(run("makeDoc('complaint')"), /on-duty desk supervisor/);
-  assert.match(run("makeDoc('inquiry')"), /confirm the claims administrator before submission/);
+  assert.match(run("agency().claimsAddress"), /confirm the claims administrator before submission/);
+  assert.match(run("makeDoc('inquiry')"), /Enter verified surety/);
   assert.match(run("agency().note"), /No individual officer bond or dedicated municipal financial-claim form has been verified/);
   assert.equal(run('claimReady()'), false);
 });
@@ -106,10 +108,84 @@ test('certification tracking is separate from eligibility and preserved in summa
   assert.match(run("makeDoc('summary')"),/Missing rider/);
   assert.match(run("step=3; stepBody()"),/Do not notarize your own photocopy/);
   assert.equal(run('claimReady()'),false);
-  run("Object.assign(state,{certStatus:'certified',status:'individual',eligibility:'yes',surety:'Demo Surety',bond:'DEMO',date:'2026-12-01',condition:'Demo term',breach:'Demo breach',narrative:'Demo incident'})");
+  run("Object.assign(state,{agency:'wayne',certStatus:'certified',status:'individual',eligibility:'yes',surety:'Demo Surety',bond:'DEMO',date:'2026-12-01',condition:'Demo term',breach:'Demo breach',narrative:'Demo incident',location:'Demo location',dates:'2026 calendar year',losses:'Demo loss',evidenceNotes:'Evidence pending'})");
   assert.equal(run('claimReady()'),true);
   assert.match(run("makeDoc('claim')"),/Certified copies received/);
   run("state.certStatus='requested'");
   assert.equal(run('claimReady()'),true);
   assert.match(run("makeDoc('claim')"),/do not delay timely notice solely to obtain certification/);
+});
+
+const completeRequest = "Object.assign(state,{agency:'dearborn',date:'2026-12-01',location:'Demo location',name:'Demo Requester',mail:'123 Demo St, Detroit, MI 48201',contact:'demo@example.com'})";
+test('jumping straight to documents cannot export incomplete claim or FOIA', () => {
+  const run=portal();
+  assert.equal(run("setStep(4,false); exportable('coverage')"),false);
+  assert.equal(run("exportable('claim')"),false);
+  assert.match(run("previewText('coverage')"),/INCOMPLETE PREVIEW — DO NOT SUBMIT/);
+  assert.match(run("renderDocs()"),/id="downloadDoc" disabled/);
+  assert.match(run("renderDocs()"),/data-fix="date" data-fix-step="0"/);
+  assert.equal(run("exportable('summary')"),true);
+});
+test('FOIA can be completed early without evidence, coverage or officer ID, but requires review', () => {
+  const run=portal();run(completeRequest);
+  assert.equal(run("documentGaps('coverage').length"),0);
+  assert.equal(run("exportable('coverage')"),false);
+  assert.match(run("previewText('coverage')"),/UNREVIEWED PREVIEW/);
+  run("reviewedDocs.add('coverage')");
+  assert.equal(run("exportable('coverage')"),true);
+  assert.equal(run("exportable('claim')"),false);
+  assert.equal(run("exportable('incident')"),false);
+  assert.match(run("makeDoc('coverage')"),/Officer: Unknown/);
+});
+test('reviewed packet includes only individually reviewed, complete drafts', () => {
+  const run=portal();run(completeRequest);
+  run("reviewedDocs.add('coverage'); reviewedDocs.add('claim'); reviewedDocs.add('appeal')");
+  assert.equal(run("packetIds().join(',')"),'coverage');
+  run("state.name='  '");
+  assert.equal(run("packetIds().length"),0);
+});
+test('recipient must be identified and changes invalidate review for affected document', () => {
+  const run=portal();run(completeRequest);
+  run("reviewedDocs.add('coverage'); state.coverageTo=' '; invalidateReviews('coverage')");
+  assert.match(run("documentGaps('coverage').map(g=>g.key).join(',')"),/docRecipient/);
+  run("state.coverageTo='Verified Office, official@example.com'");
+  assert.match(run("makeDoc('coverage')"), /To: Verified Office, official@example.com/);
+  assert.equal(run("exportable('coverage')"),false);
+  run("reviewedDocs.add('coverage'); invalidateReviews()");
+  assert.equal(run("exportable('coverage')"),false);
+});
+test('unknown agency, whitespace, invalid date and zero selected records are blocked', () => {
+  const run=portal();run(completeRequest);
+  run("Object.assign(state,{agency:'unknown',name:' ',date:'2026-02-30',records:[],fee:'-1'})");
+  const keys=run("documentGaps('coverage').map(g=>g.key).join(' ')");
+  for(const k of ['agency','date','name','records','fee','docRecipient'])assert.match(keys,new RegExp(k));
+});
+test('appeal requires prior request, denial details, grounds and actual recipient', () => {
+  const run=portal();run(completeRequest);
+  const keys=run("documentGaps('appeal').map(g=>g.key).join(' ')");
+  for(const k of ['requestDate','response','appealReason','docRecipient'])assert.match(keys,new RegExp(k));
+  run("Object.assign(state,{requestDate:'2026-12-01',response:'Denial received Dec 4; demo grounds',appealReason:'Demo reasons',appealTo:'Head, demo@example.com'})");
+  assert.equal(run("documentGaps('appeal').length"),0);
+});
+test('bond claim requires additional loss/evidence/coverage details but not certified copies', () => {
+  const run=portal();run(completeRequest);
+  run("Object.assign(state,{status:'blanket',eligibility:'yes',surety:'Demo Surety',bond:'DEMO',condition:'Demo term',breach:'Demo breach',narrative:'Demo facts',claimTo:'Demo Surety, claims@example.com'})");
+  const keys=run("documentGaps('claim').map(g=>g.key).join(' ')");
+  for(const k of ['dates','losses','evidenceNotes'])assert.match(keys,new RegExp(k));
+  run("Object.assign(state,{dates:'2026 calendar year',losses:'Demo loss',evidenceNotes:'Evidence pending',certStatus:'requested'})");
+  assert.equal(run("documentGaps('claim').length"),0);
+  assert.equal(run("exportable('claim')"),false);
+  run("reviewedDocs.add('claim')");
+  assert.equal(run("exportable('claim')"),true);
+  assert.match(run("makeDoc('claim')"),/Certified copies requested/);
+});
+
+test('complaint requires an explicit evidence and loss inventory, including none known', () => {
+  const run=portal();run(completeRequest);
+  run("Object.assign(state,{narrative:'Demo incident',complaintTo:'Verified office, complaints@example.com'})");
+  assert.match(run("documentGaps('complaint').map(g=>g.key).join(' ')"),/evidenceNotes/);
+  run("Object.assign(state,{evidenceNotes:'No evidence on hand yet',losses:'No known losses yet'})");
+  assert.equal(run("documentGaps('complaint').length"),0);
+  run("state.contact='invalid'");
+  assert.match(run("documentGaps('complaint').map(g=>g.key).join(' ')"),/contact/);
 });

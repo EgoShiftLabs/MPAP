@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added targeted document readiness checklists, verified recipient fields, per-document review and guarded copy, print and download actions.
+- Reworked document selection, direct missing-field navigation, return-to-document path and reviewed-only packet; preserve early FOIA access and private draft export.
+- GitHub Pages root opens the actual case builder instead of a rendered README.
+- Added unsaved-case warning and invalidation of document reviews on data changes or import.
+
 - Require certified copies by default in coverage FOIA drafts; add certification tracking, complete executed bond records, certified-copy follow-up, nonexistence certificate requests, and denial appeal drafts.
 - Add official certification, evidence and custodian resources and issuer verification guidance.
 

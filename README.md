@@ -9,7 +9,8 @@ An independent Michigan public-service toolkit to help people document alleged p
 - Drafts for certified bond/coverage FOIA, incident FOIA, certified-copy follow-up, FOIA denial appeal, preservation, misconduct complaints, coverage inquiries, official bond claim notices, and case summaries.
 - Certified copies are requested by default under MCL 15.233(6). Track certification status, custodian, date and missing documents separately from coverage; request a certificate of nonexistence where applicable. No comprehensive public officer-bond lookup has been verified for the covered agencies.
 - A bond-claim draft requires the user to identify actual bond coverage, enter the relevant bond terms and alleged breach, and confirm claimant eligibility. The portal does not independently verify coverage or legal standing.
-- Download and restore a case draft without accounts or a central case database.
+- Document-specific readiness checks identify missing information and link directly to the relevant earlier field. Copy, print and document downloads require an individual review; the reviewed packet excludes incomplete or unreviewed letters. FOIA and preservation can be prepared before establishing bond coverage.
+- Download and restore a private case draft without accounts or a central case database; reviews expire when the relevant information changes or a draft is restored.
 
 The portal does not submit filings, make legal determinations, calculate limitation periods, or promise recovery. Not every officer has a personal surety bond. Please review the legal references in [LEGAL.md](LEGAL.md), and consult qualified Michigan counsel when needed.
 
@@ -32,6 +33,8 @@ npm test
 ```
 
 ## Deployment
+
+Public portal: https://egoshiftlabs.github.io/MPAP/ (opens the app in `dist/`).
 
 Publish **dist/** on a static host; see [DEPLOYMENT.md](DEPLOYMENT.md). The public repository and the existing private ChatGPT Site are separate. No proprietary hosting metadata or credentials are included.
 
