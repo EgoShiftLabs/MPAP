@@ -11,3 +11,10 @@
 .doc-preview pre:focus-visible{outline:3px solid #39a39b;outline-offset:-3px}
 @media(max-width:760px){body.started .hero>div:first-child{display:none}body.started .hero{min-height:0;padding:14px 16px;gap:0}}
 .brand small,.step-number,.step,.steps .small,.gap-jump span{font-size:12px}
+.autosave-box{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.autosave-box .choice{padding:8px}
+.autosave-box .small{margin:6px 4px}
+.notice-periods h3{font-size:16px;margin:14px 0 6px}
+.notice-periods p{margin-bottom:8px}
+@media(max-width:760px){.steps .autosave-box{display:block}}
+.steps .autosave-box .small{display:block}
