@@ -40,7 +40,7 @@ Publish **dist/** on a static host; see [DEPLOYMENT.md](DEPLOYMENT.md). The publ
 
 ## Privacy and security
 
-The application keeps case details in browser page memory and generates draft downloads on the visitor's device. Nothing is automatically transmitted to agencies. Reloading or closing the page loses unsaved data. Draft exports are unencrypted and should be handled securely. Evidence files are not uploaded.
+The application keeps case details in browser page memory and generates draft downloads on the visitor's device. Nothing is automatically transmitted to agencies. Reloading or closing the page loses unsaved data unless the user turns on optional saving on this device, which keeps entries only in that browser (see PRIVACY.md). Draft exports are unencrypted and should be handled securely. Evidence files are not uploaded.
 
 See [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md).
 
