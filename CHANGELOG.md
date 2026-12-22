@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+Second audit pass (owner approved implementing all suggestions):
+
+- Added optional autosave on this device. It is off unless the user turns it on, stores entries and the current step only in localStorage (`mpap-autosave-v1`), warns that saved data is not encrypted, and has a "Delete my saved data" button. After a reload, entries return but document reviews do not. Restored data is sanitized like an imported draft. The privacy dialog, PRIVACY.md, README and SECURITY.md describe it.
+- Added a "Notice periods" section to Legal resources, marked "NOTICE PERIODS — NEEDS ATTORNEY REVIEW", summarizing MCL 600.6431, MCL 691.1404, MCL 691.1406 and Detroit's statement on pre-suit notice, with links to the sources. It does not calculate deadlines.
+- A bond claim now requires the user to record where the bond information came from, and shows that the portal does not verify coverage. FOIA documents are not affected.
+- Added FOIA appeal guidance: Dearborn (City Council and Corporation Counsel), Dearborn Heights (Office of the Mayor), MSP (head of the department), and neutral "head of the public body" wording for Detroit, Wayne County and other agencies.
+- Added the Wayne County complaint recipient: Wayne County Sheriff's Office, Wayne County Criminal Justice Center, 5301 Russell Street, Detroit, MI 48211.
+- Editing a field now clears only the reviews of documents that use that field. Recipient edits clear only that document's review. Certification custodian, date and notes, and the claim reference, appear only in the private summary and no longer clear submission-document reviews.
+- Downloaded text files end with a newline. FOIA letters ask for the response by email if an email address is given, otherwise by first-class mail (MCL 15.235(10)).
+- Added fee guidance ($20 indigency reduction and the $50 deposit threshold, MCL 15.234) and a note that requests sent by email or fax are received 1 business day after sending (MCL 15.235(1)).
+- The Dearborn coverage inquiry keeps the city claims recipient after a surety is entered.
+- Added a note on the certified-copy follow-up about which office handles certification.
+- Clearing a recipient field restores the portal's default recipient.
+- Reduced the coverage record choices from 8 to 5. Selections in older drafts are mapped to the new choices.
+- The agency-change warning now says a previously entered surety or bond name may belong to the old agency.
+- Added regression tests for these changes and for autosave.
+
 - Audit fixes: accept the portal's own default recipients (Detroit defaults were rejected because the check required a street number of two or more digits), and accept single-digit street numbers.
 - Added published Detroit FOIA email addresses, the Detroit Office of the Chief Investigator complaint recipient, the MSP Professional Standards complaint recipient, and the Wayne County Sheriff FOIA email.
 - Moved the bond eligibility question below the bond condition and breach fields, and explained that changing bond details resets it.

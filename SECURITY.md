@@ -1,6 +1,6 @@
 # Security
 
-This version is a static HTML, CSS and JavaScript application with no external dependencies. It does not transmit case data to a backend or use persistent browser storage. User-supplied text is escaped before rendering.
+This version is a static HTML, CSS and JavaScript application with no external dependencies. It does not transmit case data to a backend or use persistent browser storage unless the user turns on optional autosave, which stores entries only in localStorage on that device. User-supplied text is escaped before rendering.
 
 ## Report a vulnerability
 
